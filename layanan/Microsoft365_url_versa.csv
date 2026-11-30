@@ -83,7 +83,6 @@ string,amp.azure.net,trustworthy
 string,api.passwordreset.microsoftonline.com,trustworthy
 string,apis.live.net,trustworthy
 string,appsforoffice.microsoft.com,trustworthy
-string,auth.gfx.ms,trustworthy
 patterns,autodiscover\\.[^/]*\\.onmicrosoft\\.com(/.*)?$,trustworthy
 string,autologon.microsoftazuread-sso.com,trustworthy
 string,c.bing.com,trustworthy

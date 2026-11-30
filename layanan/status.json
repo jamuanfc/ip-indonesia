@@ -4,8 +4,8 @@
     "sumber": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges?view=o365-worldwide",
     "status": "ok",
     "pesan": "",
-    "jumlah_url": 180,
-    "jumlah_ip": 93,
+    "jumlah_url": 179,
+    "jumlah_ip": 92,
     "dilewati": [],
     "file": [
       "Microsoft365_ip.csv",
@@ -93,7 +93,7 @@
     "status": "ok",
     "pesan": "",
     "jumlah_url": 0,
-    "jumlah_ip": 2312,
+    "jumlah_ip": 2308,
     "dilewati": [],
     "file": [
       "Okta_ip.csv",
