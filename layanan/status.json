@@ -80,7 +80,7 @@
     "status": "ok",
     "pesan": "",
     "jumlah_url": 0,
-    "jumlah_ip": 395,
+    "jumlah_ip": 398,
     "dilewati": [],
     "file": [
       "Google_ip.csv",
@@ -93,7 +93,7 @@
     "status": "ok",
     "pesan": "",
     "jumlah_url": 0,
-    "jumlah_ip": 2330,
+    "jumlah_ip": 2331,
     "dilewati": [],
     "file": [
       "Okta_ip.csv",
@@ -132,7 +132,7 @@
     "status": "ok",
     "pesan": "",
     "jumlah_url": 0,
-    "jumlah_ip": 901,
+    "jumlah_ip": 902,
     "dilewati": [],
     "file": [
       "Zscaler_ip.csv",
