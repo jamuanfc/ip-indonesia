@@ -50,7 +50,7 @@
     "status": "ok",
     "pesan": "",
     "jumlah_url": 248,
-    "jumlah_ip": 415,
+    "jumlah_ip": 419,
     "dilewati": [],
     "file": [
       "GitHub_ip.csv",
@@ -64,7 +64,7 @@
     "sumber": "https://support.atlassian.com/organization-administration/docs/ip-addresses-and-domains-for-atlassian-cloud-products/",
     "status": "ok",
     "pesan": "",
-    "jumlah_url": 65,
+    "jumlah_url": 78,
     "jumlah_ip": 191,
     "dilewati": [],
     "file": [
@@ -93,7 +93,7 @@
     "status": "ok",
     "pesan": "",
     "jumlah_url": 0,
-    "jumlah_ip": 2331,
+    "jumlah_ip": 2332,
     "dilewati": [],
     "file": [
       "Okta_ip.csv",
