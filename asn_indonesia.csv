@@ -4,7 +4,7 @@ AS3583,"BPP Teknologi Networks Manager",0
 AS4382,"PT. Indonusa System Integrator Prima",13
 AS4434,"PT Rahajasa Media Internet",56
 AS4622,"Indonesia Network Information Center",12
-AS4761,"INDOSAT Internet Network Provider",1074
+AS4761,"INDOSAT Internet Network Provider",1106
 AS4787,"PT Cyberindo Aditama",452
 AS4796,"Institute of Technology Bandung",6
 AS4800,"PT Aplikanusa Lintasarta",730
@@ -23,7 +23,7 @@ AS9235,"PT. Dunia Virtual Online",0
 AS9251,"PT INTERLINK TECHNOLOGY",1
 AS9326,"PT Centrin Utama",38
 AS9340,"INDO Internet, PT",367
-AS9341,"PT INDONESIA COMNETS PLUS",602
+AS9341,"PT INDONESIA COMNETS PLUS",603
 AS9422,"PT SOLNET INDONESIA",85
 AS9448,"PT. MEDIA NUSANTARA GLOBAL DATA",0
 AS9462,"BOLEHNET-ASN",0
@@ -40,7 +40,7 @@ AS10217,"PT. NTT Indonesia",20
 AS10220,"PT. Kreasi Sejahtera Teknologi",2
 AS17440,"PT Sinar Alam Abadi",5
 AS17450,"PT Bank Central Asia, Tbk",29
-AS17451,"BIZNET NETWORKS",658
+AS17451,"BIZNET NETWORKS",659
 AS17454,"PT Hasindo Net",0
 AS17538,"PT. Circlecom Nusantara Indonesia",23
 AS17553,"Bogor Agricultural University",5
@@ -1046,7 +1046,7 @@ AS134658,"PT JULIA MULTIMEDIA NUSANTARA",9
 AS134659,"Diskominfo DKI Jakarta",2
 AS134660,"Badan Pengelola Keuangan dan Aset Daerah Kota Batu",1
 AS134661,"SHINHAN INDO FINANCE",1
-AS134708,"PT Barakkana Usaha Bersama",0
+AS134708,"PT Barakkana Usaha Bersama",1
 AS134728,"PT SANET MEDIA TEKNOLOGI",3
 AS134776,"PT Merko Network Indonesia",2
 AS135062,"PT Indotech Mitra Digital",0
@@ -1525,7 +1525,7 @@ AS138814,"PT Telemedia Prima Nusantara",0
 AS138815,"PT Super Sistem Ultima",0
 AS138816,"Pemerintah Kabupaten Banjar",3
 AS138817,"Indonesia Network Information Center",0
-AS138818,"Internet Ini Saja",10
+AS138818,"Internet Ini Saja",12
 AS138819,"PT Askara Internal",0
 AS138820,"PT Unza Vitalis",0
 AS138821,"PT Global Nusantara Internet",7
@@ -1776,7 +1776,7 @@ AS139984,"PT Indomedia Solusi net",1
 AS139985,"Dinas Komunikasi dan Informatika Kab. Hulu Sungai Tengah",1
 AS139986,"PT. HENAN PUTIHRAI SEKURITAS",3
 AS139987,"PT Adhikarya Cipta Persada",0
-AS139988,"PT. GARUDA PRIMA INTERNETINDO",5
+AS139988,"PT. GARUDA PRIMA INTERNETINDO",4
 AS139989,"CV Atha Media Prima",12
 AS139990,"PT. Yetoya Solusi Indonesia - JTL",0
 AS139991,"PT. Pasifik Satelit Nusantara, ubiqu",0
@@ -1877,7 +1877,7 @@ AS140433,"PT. Colo Media Netindo",2
 AS140434,"PT PERUSAHAAN GAS NEGARA",0
 AS140435,"CV. E-Smart B",0
 AS140436,"DINAS KOMUNIKASI DAN INFORMATIKA PEMERINTAH KOTA TANJUNGBALAI",1
-AS140437,"PT MEDIA MANAKARRA NET",2
+AS140437,"PT MEDIA MANAKARRA NET",3
 AS140438,"PT. Inovasi Global Mumpuni",0
 AS140439,"Badan Pendapatan Daerah Provinsi Jawa Barat",1
 AS140440,"PT Centra Telesindo Multimedia",0
@@ -1987,7 +1987,7 @@ AS141103,"PT Sekar Solusi Abadi",0
 AS141104,"PT Pro Net Media",0
 AS141105,"PT Dapur Remaja Multi Sarana",3
 AS141106,"PT Rejo Mulyo Solution",0
-AS141107,"PT Linkgo Metro Teknologi",11
+AS141107,"PT Linkgo Metro Teknologi",12
 AS141108,"Universitas Islam Negeri Sultan Maulana Hasanudin Banten",1
 AS141109,"PT Omni Cloud Indonesia",17
 AS141110,"PT Jumpa Daring Indonesia",2
@@ -2275,7 +2275,7 @@ AS142304,"PT Karunia Sinergi",1
 AS142305,"PT Globus Melia Indotama",2
 AS142306,"PT Uninet Media Infrastruktur",0
 AS142307,"PT CYB Media Group",12
-AS142308,"PT Whiz Digital Berjaya",8
+AS142308,"PT Whiz Digital Berjaya",9
 AS142309,"PT. SEMBILAN SEMBILAN TEKNOLOGI",0
 AS142310,"PT Bina Informatika Solusindo",3
 AS142311,"PT Jayanet Technology Nusantara",3
@@ -2313,7 +2313,7 @@ AS142342,"PT Media Akses Data",3
 AS142343,"Dinas Kominfo Kabupaten Rembang",3
 AS142344,"PT HGC Global Communication Indonesia",0
 AS142345,"PT Digital Gemilang Solusi",2
-AS142346,"PT Bumi Manusia Network",1
+AS142346,"PT Bumi Manusia Network",2
 AS142347,"PT Sarana Media Cemerlang",8
 AS142348,"Universitas Pakuan",2
 AS142349,"Dinas Komunikasi dan Informatika Kabupaten Mojokerto",1
@@ -2606,7 +2606,7 @@ AS149685,"Universitas Wijaya Kusuma Surabaya",1
 AS149686,"SMK Adi Sanggoro",0
 AS149687,"PT Syawal Atlantik System",1
 AS149688,"PT Satelit Nusantara Tiga",4
-AS149689,"PT Akm Link Net",1
+AS149689,"PT Akm Link Net",5
 AS149690,"CV Ali Media Network",3
 AS149691,"PT Sol Media Indonesia",0
 AS149692,"PT Barokah Nusantara Network",3
@@ -2642,7 +2642,7 @@ AS149721,"PT Media Jaringan Telekomunikasi",2
 AS149722,"Dinas Komunikasi dan Informatika Kabupaten Kepulauan Metawai",1
 AS149723,"PT Afna Digital Indonesia",3
 AS149724,"PT Media Firoptix Indonesia",0
-AS149725,"PT Lintas Jaringan Nusantara",1
+AS149725,"PT Lintas Jaringan Nusantara",2
 AS149726,"PT Shasta Adhijaya",0
 AS149727,"PT Pandawa Perkasa Teknologi",0
 AS149728,"PT Arsya Bintang Nusantara",3
@@ -2756,7 +2756,7 @@ AS149949,"Universitas Mulawarman",1
 AS149950,"Indonesia Network Information Center",0
 AS149951,"PT Dimensi Jaringan Bersinar",3
 AS149952,"PT Link Data Nusantara",0
-AS149953,"PT Pedjoeang Digital Networks",1
+AS149953,"PT Pedjoeang Digital Networks",2
 AS149954,"PT. PEMUKASAKTI MANISINDAH",0
 AS149955,"PT. FASHION STITCH JOSHUA",0
 AS149956,"PT PRADANA INOVASI TEKNOLOGI",0
@@ -3352,7 +3352,7 @@ AS152399,"PT Target Sukses Sinergi",0
 AS152400,"Indonesia Network Information Center [IDNIC]",0
 AS152401,"PT Airlink Media Data",2
 AS152402,"PT Media Link Corp",1
-AS152403,"PT Central Mediatama Network",0
+AS152403,"PT Central Mediatama Network",2
 AS152404,"PT Media Antar Nusa",0
 AS152405,"CV Kiffa Teknologi",0
 AS152406,"PT Griya Akses Teknologi",3
@@ -3757,7 +3757,7 @@ AS154067,"PT Inti Siber Net",3
 AS154073,"PT ATTA SEJAHTERA INDONESIA",2
 AS154074,"PT Alfaqih Azzam Network",1
 AS154075,"PT Mitra Keutamaan Abadi",1
-AS154077,"PT Tunggal Media Data",3
+AS154077,"PT Tunggal Media Data",4
 AS154078,"PT JENDRAL INOMASA NETWORK",1
 AS154092,"PT Artha Teknologi Inovasi",4
 AS154093,"PT Sentral Link Solutions",1
@@ -4102,6 +4102,9 @@ AS155187,"PT Viriya Surya Manggala",0
 AS155189,"PT JIVANA NARA SANTA",4
 AS155190,"PT BAROKAH UTAMA TEKNOLOGI",0
 AS155191,"PT INTRANET DIGITAL NUSANTARA",0
+AS155196,"PT Global Prima Utama",0
+AS155199,"PT KASTURI DIGITAL NUSANTARA",0
+AS155200,"PT RHOME NETWORK FIBER TEKNOLOGI",0
 AS197199,"WLJ-CLOUD PT WIDYADHANA LINTAS JARINGAN",0
 AS197313,"RMV Roman Veligon",1
 AS197587,"LAVACORP-AS PT LAVACORP TEKNOLOGI INDONESIA",0
@@ -4145,7 +4148,7 @@ AS215683,"RID-AS Ridwanulloh",0
 AS215967,"jk JK Maryono",1
 AS216069,"DJUNARDIALI-AS Djunardi Ali",1
 AS218063,"RAIHAN-AS Raihan Fauzan Hakim",3
-AS218301,"PakaiCloud PT INFRASTRUKTUR LINTAS AWAN",1
+AS218301,"PakaiCloud PT INFRASTRUKTUR LINTAS AWAN",5
 AS218362,"OKTA-ASN oktaviano Krist krisna",1
 AS218416,"SYIFAN-MAULANA Muhammad Syifan Maulana",0
 AS218689,"PakaiCloud PT DOMPAY DIGITAL TECHNOLOGY",1
