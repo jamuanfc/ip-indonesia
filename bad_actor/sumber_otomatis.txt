@@ -1,0 +1,13 @@
+# Sumber otomatis bad prefix: satu URL https per baris; teks setelah "#" diabaikan.
+# Semua sumber digabung ke bad_prefix_otomatis.csv (+ _versa.csv), diperbarui setiap hari.
+# Format yang dibaca (generik): satu IP atau CIDR per baris (komentar "#" atau ";", kolom lain setelah
+# spasi/koma/";" diabaikan), atau JSON per baris {"cidr": "..."} seperti Spamhaus DROP.
+# Prefix yang bersinggungan dengan IP layanan (layanan/) atau ASN di asn_tambahan.txt otomatis dibuang.
+#
+# Pilih hanya daftar yang false positive-nya rendah (untuk diblokir). Calon lain bila diperlukan:
+#   https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.txt   # IP server C2 botnet (abuse.ch)
+#
+# Menghapus baris = prefix dari sumber itu ikut hilang pada jalan berikutnya
+# (pengaman susut 25% bisa membuat run itu gagal sekali; jalankan ulang setelah dicek).
+https://www.spamhaus.org/drop/drop_v4.json   # Spamhaus DROP IPv4: netblock dibajak / milik pelaku kejahatan siber
+https://www.spamhaus.org/drop/drop_v6.json   # Spamhaus DROP IPv6

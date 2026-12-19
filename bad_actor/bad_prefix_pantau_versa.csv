@@ -1,0 +1,5 @@
+bad_prefix_pantau1,ipv4-prefix,103.16.136.0/22
+bad_prefix_pantau2,ipv4-prefix,103.130.198.0/23
+bad_prefix_pantau3,ipv4-prefix,103.160.154.0/24
+bad_prefix_pantau4,ipv4-prefix,103.160.155.0/24
+bad_prefix_pantau5,ipv4-prefix,202.155.64.0/20

@@ -1,4 +1,7 @@
 # Bad prefix MANUAL: prefix/IP yang terindikasi dipakai bad actor, diisi tangan oleh pemilik repo.
+# File ini INPUT, bukan feed: jangan arahkan FortiGate/Versa ke sini. Setelah disimpan (Commit changes),
+# GitHub Actions membuat feed per aksi di folder ini (format sama dengan file prefix ASN):
+#   bad_prefix_blokir.csv, bad_prefix_blokir_pantau.csv, bad_prefix_pantau.csv (+ pasangan _versa.csv)
 # Satu entri per baris, kolom dipisah spasi; teks setelah "#" diabaikan (pakai untuk catatan).
 #
 #   <prefix>  <aksi>  <ditambahkan>  <tinjau>  <sumber>  # catatan
@@ -69,6 +72,6 @@
 # c. Pantau trafik inbound/outbound secara ketat (tidak diblokir)
 202.155.64.0/20     pantau          2026-12-19  2027-03-19  RHS-PSP
 103.130.198.0/23    pantau          2026-12-19  2027-03-19  RHS-PSP
-103.160.154.0/24    pantau          2026-12-19  2027-03-19  RHS-PSP  # PERLU KONFIRMASI: dokumen menulis "103.160.154155.0/24" (tidak valid)
-103.160.155.0/24    pantau          2026-12-19  2027-03-19  RHS-PSP  # PERLU KONFIRMASI: idem, dianggap .154 dan .155
+103.160.154.0/24    pantau          2026-12-19  2027-03-19  RHS-PSP  # dokumen: "103.160.154155.0/24", dipecah jadi .154 dan .155 (dikonfirmasi)
+103.160.155.0/24    pantau          2026-12-19  2027-03-19  RHS-PSP  # idem
 103.16.136.0/22     pantau          2026-12-19  2027-03-19  RHS-PSP

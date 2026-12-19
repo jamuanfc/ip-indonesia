@@ -105,6 +105,46 @@ Hanya IP (vendor tidak menerbitkan daftar domain yang bisa dibaca mesin):
 - **Zscaler**: `config.zscaler.com` untuk cloud di URL (`zscaler.net`, `zscalertwo.net`, ...): Cloud
   Enforcement Node Ranges semua kota + svpnIPs + range *future* yang dianjurkan Zscaler.
 
+## Bad prefix (IP/prefix terkait bad actor)
+
+Folder `bad_actor/`, workflow terpisah (`.github/workflows/update_bad_actor.yml`, setiap hari 05:40 WIB,
+skrip `build_bad_actor.py`). Format hasilnya sama dengan file prefix ASN: satu prefix per baris (polos) +
+pasangan `_versa.csv`.
+
+| File | Diisi | Isi / dipakai di |
+|---|---|---|
+| `bad_prefix_manual.txt` | tangan | **input**, bukan feed (FortiGate akan menolak isinya): `<prefix> <aksi> <ditambahkan> <tinjau> <sumber>` |
+| `sumber_otomatis.txt` | tangan | **input**: satu URL daftar IP/prefix publik per baris (bawaan: Spamhaus DROP v4 + v6) |
+| `bad_prefix_blokir.csv` | skrip | entri manual `blokir` -> policy **deny** |
+| `bad_prefix_blokir_pantau.csv` | skrip | entri manual `blokir_pantau` -> policy **deny** terpisah, mudah dimatikan bila ada dampak |
+| `bad_prefix_pantau.csv` | skrip | entri manual `pantau` -> **jangan** dipakai untuk deny: policy allow + log |
+| `bad_prefix_otomatis.csv` | skrip | gabungan semua URL di `sumber_otomatis.txt` -> policy **deny** |
+
+URL untuk FortiGate (contoh): `https://raw.githubusercontent.com/jamuanfc/ip-indonesia/master/bad_actor/bad_prefix_blokir.csv`
+
+**Urutan policy:** banyak prefix bad actor ada di dalam `all_indonesia_ips.csv`. Policy deny bad prefix
+harus berada **di atas** policy allow Indonesia. Kalau tidak, trafik dari prefix itu tetap diizinkan.
+
+Menambah entri manual: buka `bad_prefix_manual.txt` -> ikon pensil -> tambah baris, mis.
+`103.194.125.29/32  blokir  2026-12-19  2027-03-19  RHS-PSP  # catatan` -> *Commit changes*.
+IP tunggal ditulis `/32` (IPv6 `/128`). Sekitar satu menit kemudian file hasil diperbarui.
+Menambah sumber otomatis: tambah URL di `sumber_otomatis.txt`. Format yang dibaca generik: IP/CIDR per baris
+(komentar `#`/`;`, kolom lain setelah spasi/koma/`;` diabaikan) atau JSON per baris `{"cidr": ...}`.
+Pilih hanya daftar yang *false positive*-nya rendah.
+
+Pengaman feed bad prefix:
+- Entri manual yang salah (format, prefix tidak valid, bogon, lebih lebar dari /16 untuk IPv4 atau /32 untuk
+  IPv6, duplikat, tanggal salah) atau yang mengenai IP layanan di `layanan/` membuat run gagal, dan tidak
+  ada file yang diubah. Entri di dalam prefix ASN `asn_tambahan.txt` hanya diberi peringatan (mis. IP Azure
+  penyerang).
+- Entri otomatis yang mengenai IP layanan atau prefix ASN tambahan dibuang dan dicatat di ringkasan run.
+- Kalau sebuah sumber otomatis gagal diunduh, lebih dari 10% barisnya bukan IP/prefix, atau gabungannya susut
+  lebih dari 25%, `bad_prefix_otomatis.csv` tidak diubah (file manual tetap diperbarui) dan run gagal (email).
+- Entri yang lewat tanggal `tinjau` tetap diblokir (tidak dilepas diam-diam), tetapi run gagal (email) sampai
+  barisnya diperpanjang, diubah, atau dihapus. Entri yang jatuh tempo dalam 14 hari dicantumkan di ringkasan run.
+
+Uji: `python3 test_build_bad_actor.py`.
+
 ## Pengaman
 
 Bila sumber gagal diunduh atau terlalu kecil, hasil terlalu sedikit, atau prefix Indonesia susut lebih

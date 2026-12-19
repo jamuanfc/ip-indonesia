@@ -1,0 +1,48 @@
+name: Update feed bad prefix
+
+on:
+  schedule:
+    - cron: "40 22 * * *"         # 05:40 WIB setiap hari (setelah feed ASN dan layanan)
+  push:
+    branches: [master]
+    paths: [bad_actor/bad_prefix_manual.txt, bad_actor/sumber_otomatis.txt,
+            build_bad_actor.py, test_build_bad_actor.py, build_feed.py]
+  workflow_dispatch:               # tombol "Run workflow" di tab Actions
+
+permissions:
+  contents: write                  # hanya untuk commit hasil ke repo ini
+
+concurrency:
+  group: update-bad-actor
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Uji pengaman skrip
+        run: python3 test_build_bad_actor.py
+
+      - name: Bangun feed bad prefix (sumber otomatis gagal = file otomatis tidak diubah)
+        id: build
+        run: python3 build_bad_actor.py
+
+      - name: Commit bila berubah (juga bila sumber otomatis gagal)
+        if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
+        run: |
+          git config user.name "ip-feed-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- 'bad_actor/*.csv'
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan."
+            exit 0
+          fi
+          git commit -m "Update feed bad prefix - $(date -u '+%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3; do               # workflow lain bisa push di saat yang sama
+            git pull --rebase --autostash && git push && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
