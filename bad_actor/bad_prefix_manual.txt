@@ -1,0 +1,74 @@
+# Bad prefix MANUAL: prefix/IP yang terindikasi dipakai bad actor, diisi tangan oleh pemilik repo.
+# Satu entri per baris, kolom dipisah spasi; teks setelah "#" diabaikan (pakai untuk catatan).
+#
+#   <prefix>  <aksi>  <ditambahkan>  <tinjau>  <sumber>  # catatan
+#
+#   prefix       IPv4/IPv6 dalam notasi CIDR; IP tunggal ditulis /32 (IPv6: /128)
+#   aksi         blokir         = blokir segera
+#                blokir_pantau  = blokir segera, tetapi dampak operasionalnya dipantau
+#                pantau         = JANGAN diblokir, hanya dipantau ketat (log inbound/outbound)
+#   ditambahkan  tanggal masuk daftar (YYYY-MM-DD)
+#   tinjau       tanggal tinjau ulang (YYYY-MM-DD): perpanjang, ubah aksi, atau hapus barisnya.
+#                Prefix bisa berpindah tangan; entri tanpa tinjau ulang lama-lama jadi false positive.
+#   sumber       kode laporan/asal informasi (tanpa spasi), mis. RHS-PSP
+#
+# Menghapus baris = prefix itu keluar dari daftar. Jangan memasukkan prefix milik sendiri,
+# mitra, atau layanan di folder layanan/.
+
+# --- RHS: Daftar List CIDR dan IP Terindikasi Attacker (rekomendasi untuk PSP) ---
+
+# a. Blokir segera
+202.155.80.0/22     blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.122.0/23    blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.84.0/23     blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.86.0/24     blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.87.0/24     blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.92.0/23     blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.104.0/22    blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.112.0/23    blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.114.0/23    blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.120.0/24    blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.121.0/24    blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.124.0/23    blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.126.0/24    blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.127.0/24    blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.140.0/24    blokir          2026-12-19  2027-03-19  RHS-PSP
+202.155.145.0/24    blokir          2026-12-19  2027-03-19  RHS-PSP
+177.4.36.136/32     blokir          2026-12-19  2027-03-19  RHS-PSP
+103.194.125.29/32   blokir          2026-12-19  2027-03-19  RHS-PSP
+161.114.112.166/32  blokir          2026-12-19  2027-03-19  RHS-PSP
+
+# b. Blokir segera, namun tetap dipantau dampak operasionalnya terhadap PSP
+9.176.224.0/20      blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+31.58.33.0/24       blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+31.59.201.0/24      blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+79.182.204.0/24     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+79.182.224.0/24     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+72.57.155.0/24      blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+72.57.156.0/22      blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+72.57.160.0/22      blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+72.57.164.0/24      blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+36.50.46.0/23       blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+101.1.4.0/24        blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+110.44.170.0/24     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+110.44.172.0/22     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+114.199.82.0/24     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+114.199.85.0/24     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+114.199.87.0/24     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+157.66.188.0/23     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+157.119.235.0/24    blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+160.20.222.0/24     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+160.250.198.0/23    blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+202.56.172.0/22     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+202.58.219.0/24     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+202.58.223.0/24     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+203.84.138.0/24     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+203.84.140.0/24     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+218.33.100.0/22     blokir_pantau   2026-12-19  2027-03-19  RHS-PSP
+
+# c. Pantau trafik inbound/outbound secara ketat (tidak diblokir)
+202.155.64.0/20     pantau          2026-12-19  2027-03-19  RHS-PSP
+103.130.198.0/23    pantau          2026-12-19  2027-03-19  RHS-PSP
+103.160.154.0/24    pantau          2026-12-19  2027-03-19  RHS-PSP  # PERLU KONFIRMASI: dokumen menulis "103.160.154155.0/24" (tidak valid)
+103.160.155.0/24    pantau          2026-12-19  2027-03-19  RHS-PSP  # PERLU KONFIRMASI: idem, dianggap .154 dan .155
+103.16.136.0/22     pantau          2026-12-19  2027-03-19  RHS-PSP
