@@ -72,6 +72,6 @@
 # c. Pantau trafik inbound/outbound secara ketat (tidak diblokir)
 202.155.64.0/20     pantau          2026-12-19  2027-03-19  RHS-PSP
 103.130.198.0/23    pantau          2026-12-19  2027-03-19  RHS-PSP
-103.160.154.0/24    pantau          2026-12-19  2027-03-19  RHS-PSP  # PERLU KONFIRMASI: dokumen menulis "103.160.154155.0/24" (tidak valid)
-103.160.155.0/24    pantau          2026-12-19  2027-03-19  RHS-PSP  # PERLU KONFIRMASI: idem, dianggap .154 dan .155
+103.160.154.0/24    pantau          2026-12-19  2027-03-19  RHS-PSP  # dokumen: "103.160.154155.0/24", dipecah jadi .154 dan .155 (dikonfirmasi)
+103.160.155.0/24    pantau          2026-12-19  2027-03-19  RHS-PSP  # idem
 103.16.136.0/22     pantau          2026-12-19  2027-03-19  RHS-PSP
