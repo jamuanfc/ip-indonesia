@@ -1,4 +1,7 @@
 # Bad prefix MANUAL: prefix/IP yang terindikasi dipakai bad actor, diisi tangan oleh pemilik repo.
+# File ini INPUT, bukan feed: jangan arahkan FortiGate/Versa ke sini. Setelah disimpan (Commit changes),
+# GitHub Actions membuat feed per aksi di folder ini (format sama dengan file prefix ASN):
+#   bad_prefix_blokir.csv, bad_prefix_blokir_pantau.csv, bad_prefix_pantau.csv (+ pasangan _versa.csv)
 # Satu entri per baris, kolom dipisah spasi; teks setelah "#" diabaikan (pakai untuk catatan).
 #
 #   <prefix>  <aksi>  <ditambahkan>  <tinjau>  <sumber>  # catatan
