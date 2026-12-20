@@ -13,6 +13,9 @@ pasangan <nama>_versa.csv (format address file Versa, sama dengan build_feed.py)
   - bad_prefix_blokir_pantau.csv   entri manual 'blokir_pantau'   -> policy DENY terpisah (mudah dimatikan)
   - bad_prefix_pantau.csv          entri manual 'pantau'          -> BUKAN untuk deny: policy allow + log
   - bad_prefix_otomatis.csv        gabungan sumber_otomatis.txt   -> policy DENY
+  - bad_prefix_gabungan.csv        semua di atas (manual 3 aksi + otomatis), tanpa duplikat:
+                                   untuk log/laporan/pencarian; BERISI entri 'pantau', jadi bukan
+                                   pengganti file per aksi untuk policy deny
 
 Prefix yang dilindungi = IP layanan (layanan/*_ip.csv) + prefix ASN di asn_tambahan.txt (AS*_*.csv):
   - entri otomatis yang bersinggungan dengan prefix yang dilindungi dibuang (dicatat di ringkasan);
@@ -24,8 +27,9 @@ Prefix yang dilindungi = IP layanan (layanan/*_ip.csv) + prefix ASN di asn_tamba
 Pengaman: kesalahan di bad_prefix_manual.txt (format, prefix tidak valid/bogon/terlalu lebar, duplikat,
 tanggal) menghentikan semuanya sebelum ada file yang ditulis. Bila salah satu sumber otomatis gagal
 diunduh, formatnya tidak dikenali (> 10% baris bukan IP/prefix), atau gabungannya susut > 25%, file
-otomatis TIDAK diubah (file manual tetap diperbarui) dan skrip keluar dengan kode 1. Entri manual yang sudah lewat tanggal tinjau tetap
-diblokir (tidak dilepas diam-diam), tetapi run ditandai gagal supaya pemilik repo mendapat email.
+otomatis TIDAK diubah (file manual tetap diperbarui, file gabungan memakai isi file otomatis lama) dan
+skrip keluar dengan kode 1. Entri manual yang sudah lewat tanggal tinjau tetap diblokir (tidak dilepas
+diam-diam), tetapi run ditandai gagal supaya pemilik repo mendapat email.
 """
 import argparse, bisect, datetime, ipaddress, json, os, re, sys
 from pathlib import Path
@@ -37,6 +41,7 @@ OUT_DIR = "bad_actor"
 MANUAL_FILE = "bad_prefix_manual.txt"
 ACTIONS = ("blokir", "blokir_pantau", "pantau")
 AUTO_FILE = "bad_prefix_otomatis.csv"
+ALL_FILE = "bad_prefix_gabungan.csv"
 SOURCES_FILE = "sumber_otomatis.txt"
 JSON_KEYS = ("cidr", "prefix", "ip", "ip_address")
 MAX_INVALID = 0.10                 # > 10% baris sebuah sumber tidak valid = formatnya berubah/bukan daftar IP
@@ -253,6 +258,7 @@ def build(root, get=bf.fetch, today=None):
         if old and len(nets) < old * (1 - MAX_SHRINK):
             raise FeedError(f"daftar otomatis susut {old} -> {len(nets)} (> {MAX_SHRINK:.0%})")
         files.update(bf.with_versa(AUTO_FILE, nets))
+        auto = nets
         summary[AUTO_FILE] = (f"{old} -> {len(nets)} ({', '.join(per_source)})"
                               + (f"; dibuang (bersinggungan dengan prefix yang dilindungi) {len(excluded)}: "
                                  f"{', '.join(map(str, excluded[:20]))}" if excluded else "")
@@ -260,6 +266,12 @@ def build(root, get=bf.fetch, today=None):
     except FeedError as e:
         problems.append(f"{AUTO_FILE} GAGAL, file lama dipertahankan: {e}")
         summary[AUTO_FILE] = f"GAGAL, file lama dipertahankan ({count_lines(out_dir / AUTO_FILE)} prefix)"
+        old_auto = out_dir / AUTO_FILE        # file gabungan tetap memakai isi otomatis yang terakhir berhasil
+        auto = {net for _, net in read_prefix_files([old_auto])} if old_auto.exists() else set()
+
+    combined = {net for net, *_ in entries} | auto
+    files.update(bf.with_versa(ALL_FILE, combined))
+    summary[ALL_FILE] = len(combined)
 
     out_dir.mkdir(exist_ok=True)
     for name, body in files.items():
