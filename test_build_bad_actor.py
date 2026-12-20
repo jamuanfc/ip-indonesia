@@ -69,10 +69,27 @@ class Pengaman(unittest.TestCase):
         auto = self.read("bad_prefix_otomatis.csv").split()
         self.assertEqual(len(auto), 11)
         self.assertEqual(auto[-1], "2a06:1280::/29")
-        for name in ("bad_prefix_blokir.csv", "bad_prefix_otomatis.csv"):  # tanpa header/komentar/kolom lain
+        for name in ("bad_prefix_blokir.csv", "bad_prefix_otomatis.csv", "bad_prefix_gabungan.csv"):
             for line in self.read(name).splitlines():
                 self.assertNotIn(" ", line)
-                self.assertNotIn("#", line)
+                self.assertNotIn("#", line)                       # tanpa header/komentar/kolom lain
+
+    def test_gabungan_berisi_semua_manual_dan_otomatis_tanpa_duplikat(self):
+        self.v4.append("202.155.80.0/22")                         # juga ada di manual: ditulis sekali
+        summary, problems = self.build()
+        parts = set()
+        for name in ("blokir", "blokir_pantau", "pantau", "otomatis"):
+            parts |= set(self.read(f"bad_prefix_{name}.csv").split())
+        lines = self.read("bad_prefix_gabungan.csv").split()
+        self.assertEqual(sorted(lines), sorted(parts))
+        self.assertEqual(len(lines), len(set(lines)))
+        self.assertEqual(len(lines), 5 + 11)                      # 5 manual + 11 otomatis, 1 tumpang tindih
+        self.assertEqual(lines[-1], "2a06:1280::/29")             # IPv4 dulu, lalu IPv6
+        self.assertIn("202.155.64.0/20", lines)                   # entri 'pantau' ikut
+        rows = [l.split(",") for l in self.read("bad_prefix_gabungan_versa.csv").splitlines()]
+        self.assertEqual([r[2] for r in rows], lines)
+        self.assertEqual(rows[0][0], "bad_prefix_gabungan1")
+        self.assertEqual(summary["bad_prefix_gabungan.csv"], 16)
 
     def test_otomatis_membuang_prefix_yang_dilindungi(self):
         self.v4 += ["170.114.10.0/24", "20.1.0.0/16", "10.0.0.0/8"]
@@ -94,6 +111,8 @@ class Pengaman(unittest.TestCase):
         self.assertEqual(self.read("bad_prefix_otomatis.csv"), before)
         self.assertEqual(self.read("bad_prefix_blokir.csv"), "103.194.125.29/32\n")
         self.assertTrue(any("otomatis" in p for p in problems))
+        combined = self.read("bad_prefix_gabungan.csv").split()  # manual baru + otomatis lama
+        self.assertEqual(sorted(combined), sorted(before.split() + ["103.194.125.29/32"]))
 
     def test_otomatis_susut_atau_terlalu_sedikit_tidak_menulis(self):
         self.build()
@@ -133,6 +152,7 @@ class Pengaman(unittest.TestCase):
         self.assertTrue(any("https" in p for p in problems))
         self.assertTrue((self.root / "bad_actor" / "bad_prefix_blokir.csv").exists())
         self.assertFalse((self.root / "bad_actor" / "bad_prefix_otomatis.csv").exists())
+        self.assertEqual(len(self.read("bad_prefix_gabungan.csv").split()), 5)  # manual saja
 
     def test_manual_salah_tidak_menulis_apa_pun(self):
         cases = (

@@ -119,6 +119,7 @@ pasangan `_versa.csv`.
 | `bad_prefix_blokir_pantau.csv` | skrip | entri manual `blokir_pantau` -> policy **deny** terpisah, mudah dimatikan bila ada dampak |
 | `bad_prefix_pantau.csv` | skrip | entri manual `pantau` -> **jangan** dipakai untuk deny: policy allow + log |
 | `bad_prefix_otomatis.csv` | skrip | gabungan semua URL di `sumber_otomatis.txt` -> policy **deny** |
+| `bad_prefix_gabungan.csv` | skrip | semua file di atas (3 aksi manual + otomatis), tanpa duplikat. Berisi entri `pantau`, jadi kalau dipakai untuk **deny**, entri `pantau` ikut terblokir |
 
 URL untuk FortiGate (contoh): `https://raw.githubusercontent.com/jamuanfc/ip-indonesia/master/bad_actor/bad_prefix_blokir.csv`
 
@@ -139,7 +140,8 @@ Pengaman feed bad prefix:
   penyerang).
 - Entri otomatis yang mengenai IP layanan atau prefix ASN tambahan dibuang dan dicatat di ringkasan run.
 - Kalau sebuah sumber otomatis gagal diunduh, lebih dari 10% barisnya bukan IP/prefix, atau gabungannya susut
-  lebih dari 25%, `bad_prefix_otomatis.csv` tidak diubah (file manual tetap diperbarui) dan run gagal (email).
+  lebih dari 25%, `bad_prefix_otomatis.csv` tidak diubah (file manual tetap diperbarui, `bad_prefix_gabungan.csv`
+  memakai isi otomatis yang lama) dan run gagal (email).
 - Entri yang lewat tanggal `tinjau` tetap diblokir (tidak dilepas diam-diam), tetapi run gagal (email) sampai
   barisnya diperpanjang, diubah, atau dihapus. Entri yang jatuh tempo dalam 14 hari dicantumkan di ringkasan run.
 
