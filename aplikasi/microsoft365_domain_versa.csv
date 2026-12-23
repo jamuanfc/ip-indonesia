@@ -1,0 +1,14 @@
+string,microsoftonline.com,trustworthy
+patterns,([^/]*\\.)?microsoftonline\\.com(/.*)?$,trustworthy
+string,office.com,trustworthy
+patterns,([^/]*\\.)?office\\.com(/.*)?$,trustworthy
+string,office.net,trustworthy
+patterns,([^/]*\\.)?office\\.net(/.*)?$,trustworthy
+string,office365.com,trustworthy
+patterns,([^/]*\\.)?office365\\.com(/.*)?$,trustworthy
+string,onmicrosoft.com,trustworthy
+patterns,([^/]*\\.)?onmicrosoft\\.com(/.*)?$,trustworthy
+string,outlook.com,trustworthy
+patterns,([^/]*\\.)?outlook\\.com(/.*)?$,trustworthy
+string,sharepoint.com,trustworthy
+patterns,([^/]*\\.)?sharepoint\\.com(/.*)?$,trustworthy

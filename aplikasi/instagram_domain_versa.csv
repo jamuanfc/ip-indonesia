@@ -1,0 +1,6 @@
+string,cdninstagram.com,trustworthy
+patterns,([^/]*\\.)?cdninstagram\\.com(/.*)?$,trustworthy
+string,ig.me,trustworthy
+patterns,([^/]*\\.)?ig\\.me(/.*)?$,trustworthy
+string,instagram.com,trustworthy
+patterns,([^/]*\\.)?instagram\\.com(/.*)?$,trustworthy

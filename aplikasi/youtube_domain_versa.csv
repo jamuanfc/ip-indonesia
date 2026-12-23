@@ -1,0 +1,16 @@
+string,googlevideo.com,trustworthy
+patterns,([^/]*\\.)?googlevideo\\.com(/.*)?$,trustworthy
+string,youtu.be,trustworthy
+patterns,([^/]*\\.)?youtu\\.be(/.*)?$,trustworthy
+string,youtube-nocookie.com,trustworthy
+patterns,([^/]*\\.)?youtube-nocookie\\.com(/.*)?$,trustworthy
+string,youtube.com,trustworthy
+patterns,([^/]*\\.)?youtube\\.com(/.*)?$,trustworthy
+string,youtube.googleapis.com,trustworthy
+patterns,([^/]*\\.)?youtube\\.googleapis\\.com(/.*)?$,trustworthy
+string,youtubei.googleapis.com,trustworthy
+patterns,([^/]*\\.)?youtubei\\.googleapis\\.com(/.*)?$,trustworthy
+string,youtubekids.com,trustworthy
+patterns,([^/]*\\.)?youtubekids\\.com(/.*)?$,trustworthy
+string,ytimg.com,trustworthy
+patterns,([^/]*\\.)?ytimg\\.com(/.*)?$,trustworthy

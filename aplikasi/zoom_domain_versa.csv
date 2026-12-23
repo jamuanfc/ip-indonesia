@@ -1,0 +1,8 @@
+string,zoom.com,trustworthy
+patterns,([^/]*\\.)?zoom\\.com(/.*)?$,trustworthy
+string,zoom.us,trustworthy
+patterns,([^/]*\\.)?zoom\\.us(/.*)?$,trustworthy
+string,zoomapp.cloud,trustworthy
+patterns,([^/]*\\.)?zoomapp\\.cloud(/.*)?$,trustworthy
+string,zoomstatus.com,trustworthy
+patterns,([^/]*\\.)?zoomstatus\\.com(/.*)?$,trustworthy

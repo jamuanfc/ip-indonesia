@@ -147,6 +147,81 @@ Pengaman feed bad prefix:
 
 Uji: `python3 test_build_bad_actor.py`.
 
+## Katalog aplikasi
+
+Folder `aplikasi/`, workflow terpisah (`.github/workflows/update_aplikasi.yml`, setiap hari 05:50 WIB, skrip
+`build_aplikasi.py`). Per aplikasi (WhatsApp, TikTok, Zoom, ...) ada domain inti + IP + satu indeks JSON, untuk
+dibaca aplikasi lain: aturan jalur, blokir, QoS, analitik trafik. IP-nya diambil dari hasil feed di atas.
+
+| File | Isi |
+|---|---|
+| `aplikasi/daftar.json` | **input**, diisi tangan: satu entri per aplikasi |
+| `aplikasi/<kode>_domain.csv` | dua baris per domain: `contoh.com` dan `*.contoh.com` |
+| `aplikasi/<kode>_ip.csv` | prefix IPv4 lalu IPv6, yang bersebelahan digabung; tidak ada bila aplikasi tanpa sumber IP |
+| `aplikasi/<kode>_domain_versa.csv`, `aplikasi/<kode>_ip_versa.csv` | pasangan format Versa (*URL Category* dan *Address Files*) |
+| `aplikasi/katalog.json` | indeks semua aplikasi, untuk dibaca program |
+
+URL indeks: `https://raw.githubusercontent.com/jamuanfc/ip-indonesia/master/aplikasi/katalog.json`
+
+### Menambah aplikasi
+
+1. Pastikan tiap domain memang milik aplikasi itu (dokumentasi resmi vendor atau data pendaftaran domain).
+2. Bila aplikasinya punya ASN sendiri: tambahkan ASN-nya di `asn_tambahan.txt` dan tunggu `AS<nomor>_*.csv` dibuat.
+   ASN yang belum punya berkas hanya memunculkan peringatan; IP-nya menyusul pada jalan berikutnya.
+3. Tambahkan entri di `aplikasi/daftar.json` -> *Commit changes*. Workflow langsung berjalan.
+   Menghapus entri = berkas aplikasi itu ikut dihapus.
+
+| Kolom `daftar.json` | Wajib | Arti |
+|---|---|---|
+| `kode` | ya | huruf kecil, angka, `-`; dipakai sebagai nama berkas |
+| `nama` | ya | nama untuk ditampilkan |
+| `kelompok` | ya | `rapat`, `pesan`, `sosial`, `video`, `belanja`, atau `kerja` |
+| `domain` | ya | domain inti tanpa `*.`; subdomain selalu ikut |
+| `pakai` | ya | `{"jalur": ..., "blokir": ..., "analitik": ...}`: kegunaan yang disarankan, `true`/`false` |
+| `asn` | | nomor ASN; IP dari `AS<nomor>_*.csv` |
+| `ip_dari` | | berkas prefix yang sudah ada, mis. `layanan/Zoom_ip.csv` |
+| `m365_id` | | id endpoint dari `endpoints.office.com` |
+| `grup_ip` | | aplikasi dengan `grup_ip` sama berbagi IP: IP-nya **tidak bisa** membedakan aplikasinya |
+| `bagian_dari` | | kode aplikasi induk yang IP-nya mencakup IP aplikasi ini (mis. `teams` di dalam `microsoft365`): taruh aturan aplikasi ini **di atas** aturan induknya |
+| `v2fly` | | nama berkas pembanding di v2fly/domain-list-community |
+| `catatan` | | keterangan untuk pemakai |
+
+Kolom `katalog.json`: `versi_format` (sekarang `1`), lalu per aplikasi `kode`, `nama`, `kelompok`, `grup_ip`,
+`bagian_dari`, `pakai`, `catatan` (sama dengan di atas; `null` = tidak diisi), `jumlah_domain`, `jumlah_ipv4`,
+`jumlah_ipv6`, `berkas` (per jenis `domain`, `domain_versa`, `ip`, `ip_versa`: `nama` dan `sha256`), dan `status`
+(`gagal` = berkasnya masih isi lama). Tidak ada jam pembuatan, supaya commit hanya dibuat bila isi berubah.
+
+### Batasnya
+
+- **Server cache di ISP dan CDN tidak ada di daftar IP.** Netflix, YouTube, TikTok, dan Meta menaruh server di
+  jaringan ISP atau memakai CDN pihak ketiga, dengan IP milik ISP/CDN itu. Daftar IP saja tidak mencakup semua trafik.
+- **Blokir WhatsApp pakai domain, bukan IP.** IP Meta dipakai bersama WhatsApp, Instagram, Facebook, dan
+  Messenger (`grup_ip` `meta`): memblokir IP-nya memutus semuanya.
+- YouTube dan Tokopedia hanya punya domain. IP Google dipakai bersama semua layanan Google.
+- Domain inti bukan allowlist lengkap: domain pihak ketiga yang dibutuhkan aplikasi (sertifikat, CDN, login) tidak
+  dimasukkan. Untuk allowlist Microsoft 365, Zoom, dan Webex pakai `layanan/<Nama>_url.csv`.
+
+### Pengaman katalog
+
+- Sumber gagal, atau IP susut lebih dari 10% (jumlah alamat, atau jumlah prefix bila alamatnya juga berkurang):
+  berkas lama aplikasi itu dipertahankan, aplikasi lain tetap diperbarui, dan run gagal (email). Bila susutnya
+  memang disengaja (mis. menghapus satu ASN), hapus `aplikasi/<kode>_ip.csv` di commit yang sama.
+- Kesalahan di `daftar.json` membuat run gagal dan tidak ada berkas yang berubah: format salah, satu domain (atau
+  induknya) ada di dua aplikasi, domain yang dipakai bersama (`google.com`, `cloudfront.net`, ...), prefix lebih
+  lebar dari /8 (IPv6: /16), lebih dari 200 domain atau 5.000 prefix IPv4, atau IP dua aplikasi tumpang tindih
+  tanpa `grup_ip` yang sama atau `bagian_dari`.
+- ASN di `asn_tambahan.txt` juga menjadi prefix terlindungi di feed bad prefix: entri otomatis yang mengenainya
+  dibuang, entri manual hanya diberi peringatan.
+
+Uji: `python3 test_build_aplikasi.py`.
+
+### Pembanding v2fly
+
+Ringkasan run mencantumkan domain di [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)
+(lisensi MIT, hak cipta para kontributornya) yang belum ada di daftar kita. Ini **hanya laporan**, tidak pernah
+ditambahkan otomatis: daftar itu juga memuat domain salah ketik dan domain pihak lain. Periksa pemiliknya sebelum
+menambahkan.
+
 ## Pengaman
 
 Bila sumber gagal diunduh atau terlalu kecil, hasil terlalu sedikit, atau prefix Indonesia susut lebih

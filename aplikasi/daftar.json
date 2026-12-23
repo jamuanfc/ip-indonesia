@@ -1,0 +1,132 @@
+[
+  {
+    "kode": "teams",
+    "nama": "Microsoft Teams",
+    "kelompok": "rapat",
+    "domain": ["lync.com", "teams.cloud.microsoft", "teams.microsoft.com"],
+    "m365_id": [11, 12],
+    "bagian_dari": "microsoft365",
+    "pakai": {"jalur": true, "blokir": false, "analitik": true},
+    "catatan": "IP Teams adalah bagian dari IP microsoft365: taruh aturan teams di atas aturan microsoft365."
+  },
+  {
+    "kode": "microsoft365",
+    "nama": "Microsoft 365",
+    "kelompok": "kerja",
+    "domain": ["microsoftonline.com", "office.com", "office.net", "office365.com", "onmicrosoft.com", "outlook.com", "sharepoint.com"],
+    "ip_dari": "layanan/Microsoft365_ip.csv",
+    "pakai": {"jalur": true, "blokir": false, "analitik": true},
+    "catatan": "Domain inti saja; daftar lengkap untuk allowlist ada di layanan/Microsoft365_url.csv. IP-nya termasuk IP teams."
+  },
+  {
+    "kode": "zoom",
+    "nama": "Zoom",
+    "kelompok": "rapat",
+    "domain": ["zoom.com", "zoom.us", "zoomapp.cloud", "zoomstatus.com"],
+    "ip_dari": "layanan/Zoom_ip.csv",
+    "pakai": {"jalur": true, "blokir": false, "analitik": true},
+    "v2fly": "zoom",
+    "catatan": "Domain milik Zoom saja; domain pihak ketiga yang dibutuhkan Zoom ada di layanan/Zoom_url.csv."
+  },
+  {
+    "kode": "webex",
+    "nama": "Webex",
+    "kelompok": "rapat",
+    "domain": ["ciscospark.com", "wbx2.com", "webex.com", "webexapis.com", "webexcontent.com"],
+    "ip_dari": "layanan/Webex_ip.csv",
+    "pakai": {"jalur": true, "blokir": false, "analitik": true},
+    "v2fly": "webex",
+    "catatan": "Domain milik Webex saja; cisco.com dan domain pihak ketiga yang dibutuhkan Webex ada di layanan/Webex_url.csv."
+  },
+  {
+    "kode": "whatsapp",
+    "nama": "WhatsApp",
+    "kelompok": "pesan",
+    "domain": ["wa.me", "whatsapp.com", "whatsapp.net"],
+    "asn": [32934, 11917],
+    "grup_ip": "meta",
+    "pakai": {"jalur": true, "blokir": true, "analitik": true},
+    "v2fly": "whatsapp",
+    "catatan": "Blokir dan jalur khusus WhatsApp pakai domain: IP Meta (AS32934) dipakai bersama Instagram, Facebook, dan Messenger. Hanya IP dari AS11917 yang khusus WhatsApp."
+  },
+  {
+    "kode": "instagram",
+    "nama": "Instagram",
+    "kelompok": "sosial",
+    "domain": ["cdninstagram.com", "ig.me", "instagram.com"],
+    "asn": [32934],
+    "grup_ip": "meta",
+    "pakai": {"jalur": false, "blokir": true, "analitik": true},
+    "v2fly": "instagram",
+    "catatan": "Blokir pakai domain: IP Meta dipakai bersama. Sebagian media Instagram dikirim dari fbcdn.net (lihat facebook)."
+  },
+  {
+    "kode": "facebook",
+    "nama": "Facebook",
+    "kelompok": "sosial",
+    "domain": ["facebook.com", "facebook.net", "fb.com", "fb.me", "fbcdn.net", "fbsbx.com"],
+    "asn": [32934],
+    "grup_ip": "meta",
+    "pakai": {"jalur": false, "blokir": true, "analitik": true},
+    "v2fly": "facebook",
+    "catatan": "Blokir pakai domain: IP Meta dipakai bersama. fbcdn.net juga mengirim media Instagram dan WhatsApp."
+  },
+  {
+    "kode": "messenger",
+    "nama": "Messenger",
+    "kelompok": "pesan",
+    "domain": ["m.me", "messenger.com"],
+    "asn": [32934],
+    "grup_ip": "meta",
+    "pakai": {"jalur": false, "blokir": true, "analitik": true},
+    "v2fly": "messenger",
+    "catatan": "Blokir pakai domain: IP Meta dipakai bersama. Messenger juga memakai facebook.com dan fbcdn.net (lihat facebook), jadi blokir penuh perlu keduanya."
+  },
+  {
+    "kode": "tiktok",
+    "nama": "TikTok",
+    "kelompok": "video",
+    "domain": ["tiktok.com", "tiktokcdn-us.com", "tiktokcdn.com", "tiktokv.com", "tiktokw.us", "ttwstatic.com"],
+    "asn": [138699],
+    "pakai": {"jalur": false, "blokir": true, "analitik": true},
+    "v2fly": "tiktok",
+    "catatan": "Sebagian besar video dikirim lewat CDN pihak ketiga, jadi IP saja tidak cukup untuk blokir."
+  },
+  {
+    "kode": "youtube",
+    "nama": "YouTube",
+    "kelompok": "video",
+    "domain": ["googlevideo.com", "youtu.be", "youtube-nocookie.com", "youtube.com", "youtube.googleapis.com", "youtubei.googleapis.com", "youtubekids.com", "ytimg.com"],
+    "pakai": {"jalur": false, "blokir": true, "analitik": true},
+    "v2fly": "youtube",
+    "catatan": "Tanpa IP: IP Google dipakai bersama semua layanannya. googlevideo.com dan ytimg.com juga dipakai Google Meet."
+  },
+  {
+    "kode": "netflix",
+    "nama": "Netflix",
+    "kelompok": "video",
+    "domain": ["fast.com", "netflix.com", "netflix.net", "nflxext.com", "nflximg.net", "nflxso.net", "nflxvideo.net"],
+    "asn": [2906, 40027, 55095],
+    "pakai": {"jalur": false, "blokir": true, "analitik": true},
+    "v2fly": "netflix",
+    "catatan": "Server cache Netflix di jaringan ISP memakai IP ISP, jadi tidak ada di daftar IP."
+  },
+  {
+    "kode": "shopee",
+    "nama": "Shopee",
+    "kelompok": "belanja",
+    "domain": ["shope.ee", "shopee.co.id", "shopee.com", "shopee.io", "shopeemobile.com", "shp.ee", "susercontent.com"],
+    "asn": [138341, 135462],
+    "pakai": {"jalur": false, "blokir": true, "analitik": true},
+    "v2fly": "shopee",
+    "catatan": "Hanya situs Indonesia dan domain bersama Shopee; situs Shopee negara lain tidak dimasukkan."
+  },
+  {
+    "kode": "tokopedia",
+    "nama": "Tokopedia",
+    "kelompok": "belanja",
+    "domain": ["tokopedia.com", "tokopedia.link", "tokopedia.net"],
+    "pakai": {"jalur": false, "blokir": true, "analitik": true},
+    "catatan": "Tanpa IP: tidak ada ASN khusus Tokopedia yang diketahui."
+  }
+]

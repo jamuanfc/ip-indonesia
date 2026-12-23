@@ -1,0 +1,444 @@
+{
+  "versi_format": 1,
+  "aplikasi": [
+    {
+      "kode": "teams",
+      "nama": "Microsoft Teams",
+      "kelompok": "rapat",
+      "grup_ip": null,
+      "bagian_dari": "microsoft365",
+      "pakai": {
+        "jalur": true,
+        "blokir": false,
+        "analitik": true
+      },
+      "catatan": "IP Teams adalah bagian dari IP microsoft365: taruh aturan teams di atas aturan microsoft365.",
+      "jumlah_domain": 3,
+      "jumlah_ipv4": 2,
+      "jumlah_ipv6": 7,
+      "berkas": {
+        "domain": {
+          "nama": "teams_domain.csv",
+          "sha256": "821edfc6b84d73994d9e3082de9b702e36caf993d74f4f28ebcf5c27ca6c3507"
+        },
+        "domain_versa": {
+          "nama": "teams_domain_versa.csv",
+          "sha256": "5f7512d991d5d311ae92059f55260cfabf79f30edb2ab3d29f683421610d4236"
+        },
+        "ip": {
+          "nama": "teams_ip.csv",
+          "sha256": "6c141c5b4d12f3b1b419b8c05dd7c539ec24c50457886e72957bfda44fd3d5a1"
+        },
+        "ip_versa": {
+          "nama": "teams_ip_versa.csv",
+          "sha256": "764475683452400a594eff5ab55d38505101d92aa81812e7d8be5395b31235f5"
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "kode": "microsoft365",
+      "nama": "Microsoft 365",
+      "kelompok": "kerja",
+      "grup_ip": null,
+      "bagian_dari": null,
+      "pakai": {
+        "jalur": true,
+        "blokir": false,
+        "analitik": true
+      },
+      "catatan": "Domain inti saja; daftar lengkap untuk allowlist ada di layanan/Microsoft365_url.csv. IP-nya termasuk IP teams.",
+      "jumlah_domain": 7,
+      "jumlah_ipv4": 30,
+      "jumlah_ipv6": 51,
+      "berkas": {
+        "domain": {
+          "nama": "microsoft365_domain.csv",
+          "sha256": "d85e729f134a414b376778cb676ba19b192d919e3bded0fbcc103af38b61f45e"
+        },
+        "domain_versa": {
+          "nama": "microsoft365_domain_versa.csv",
+          "sha256": "17fbaf02c4c54bf9b844d73caaa20e49f4c73edb7d28e59d0c519ea3c3eccf94"
+        },
+        "ip": {
+          "nama": "microsoft365_ip.csv",
+          "sha256": "29a7a7307e59969b2c6e31f5738010e12b3ad9ef32ceca9861ab318e223e2c1f"
+        },
+        "ip_versa": {
+          "nama": "microsoft365_ip_versa.csv",
+          "sha256": "d4d4d22d5560adc5a6ac0404c5a0cdcc21f9488dfe223b3974ab9473dce8f329"
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "kode": "zoom",
+      "nama": "Zoom",
+      "kelompok": "rapat",
+      "grup_ip": null,
+      "bagian_dari": null,
+      "pakai": {
+        "jalur": true,
+        "blokir": false,
+        "analitik": true
+      },
+      "catatan": "Domain milik Zoom saja; domain pihak ketiga yang dibutuhkan Zoom ada di layanan/Zoom_url.csv.",
+      "jumlah_domain": 4,
+      "jumlah_ipv4": 107,
+      "jumlah_ipv6": 4,
+      "berkas": {
+        "domain": {
+          "nama": "zoom_domain.csv",
+          "sha256": "8a13b0864dcdf0d0345372b9a4e62e88016b1d15a4780ea4d49a109243c29593"
+        },
+        "domain_versa": {
+          "nama": "zoom_domain_versa.csv",
+          "sha256": "9f74e536d4844fe31709d3b630be8e97206af74050eed50eb8994e5ba72ce8c0"
+        },
+        "ip": {
+          "nama": "zoom_ip.csv",
+          "sha256": "a2868f6596972abedf14c8c85f97ffcde95802da391a4dcfb1b74d42f23b2e11"
+        },
+        "ip_versa": {
+          "nama": "zoom_ip_versa.csv",
+          "sha256": "8ada6bffd7a6f0198c23218acd0776f0ba373be50a937ddd7c5b2e0c7688260f"
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "kode": "webex",
+      "nama": "Webex",
+      "kelompok": "rapat",
+      "grup_ip": null,
+      "bagian_dari": null,
+      "pakai": {
+        "jalur": true,
+        "blokir": false,
+        "analitik": true
+      },
+      "catatan": "Domain milik Webex saja; cisco.com dan domain pihak ketiga yang dibutuhkan Webex ada di layanan/Webex_url.csv.",
+      "jumlah_domain": 5,
+      "jumlah_ipv4": 34,
+      "jumlah_ipv6": 3,
+      "berkas": {
+        "domain": {
+          "nama": "webex_domain.csv",
+          "sha256": "eebace3097952825e84ff670248c6cd669ca9223bdc1c2f962821387479147bd"
+        },
+        "domain_versa": {
+          "nama": "webex_domain_versa.csv",
+          "sha256": "3a0d1c07a1b5d069c8440008763e6ac80f10985b0637a40bc241ee35f0db077e"
+        },
+        "ip": {
+          "nama": "webex_ip.csv",
+          "sha256": "53db01bf64eae277f4ba8e4a6bffedac3246655f0cc56b2a734fe3ba24f37af1"
+        },
+        "ip_versa": {
+          "nama": "webex_ip_versa.csv",
+          "sha256": "7b4af288b2de5a490270ed9710f640389e0ba22eaed9b5c463f26756cca5e24c"
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "kode": "whatsapp",
+      "nama": "WhatsApp",
+      "kelompok": "pesan",
+      "grup_ip": "meta",
+      "bagian_dari": null,
+      "pakai": {
+        "jalur": true,
+        "blokir": true,
+        "analitik": true
+      },
+      "catatan": "Blokir dan jalur khusus WhatsApp pakai domain: IP Meta (AS32934) dipakai bersama Instagram, Facebook, dan Messenger. Hanya IP dari AS11917 yang khusus WhatsApp.",
+      "jumlah_domain": 3,
+      "jumlah_ipv4": 37,
+      "jumlah_ipv6": 5,
+      "berkas": {
+        "domain": {
+          "nama": "whatsapp_domain.csv",
+          "sha256": "330d8bacbf47009aa6ead53f783465ae3110d9d2d5abf52e0b69794783f75f3b"
+        },
+        "domain_versa": {
+          "nama": "whatsapp_domain_versa.csv",
+          "sha256": "4bbc34b3c2285ae5505587bb8faaf8fcf11b3605a889fd2ab51a82189aa82e76"
+        },
+        "ip": {
+          "nama": "whatsapp_ip.csv",
+          "sha256": "b35b9e4089216d6fed133ac2b77801194cb3fabadfb50db9e23d882dbfed2af6"
+        },
+        "ip_versa": {
+          "nama": "whatsapp_ip_versa.csv",
+          "sha256": "83de87af6cf14091151297c14012e05cadefe0834886e3a3b9af083b02f5ed0b"
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "kode": "instagram",
+      "nama": "Instagram",
+      "kelompok": "sosial",
+      "grup_ip": "meta",
+      "bagian_dari": null,
+      "pakai": {
+        "jalur": false,
+        "blokir": true,
+        "analitik": true
+      },
+      "catatan": "Blokir pakai domain: IP Meta dipakai bersama. Sebagian media Instagram dikirim dari fbcdn.net (lihat facebook).",
+      "jumlah_domain": 3,
+      "jumlah_ipv4": 34,
+      "jumlah_ipv6": 2,
+      "berkas": {
+        "domain": {
+          "nama": "instagram_domain.csv",
+          "sha256": "79ea1ed090d4e50c3f346e67288b31e0a3824aa09b076a5a95586d4baf1e643c"
+        },
+        "domain_versa": {
+          "nama": "instagram_domain_versa.csv",
+          "sha256": "af60c2f812d568c48f7c39329662779acb89d2fe63f046479214dae085f8f6f4"
+        },
+        "ip": {
+          "nama": "instagram_ip.csv",
+          "sha256": "5d429e254c6cd2f723c28d3b070d507f235571ffac71cd4731465d4ee35f9e4e"
+        },
+        "ip_versa": {
+          "nama": "instagram_ip_versa.csv",
+          "sha256": "403ee76a97fa1c6619adfad7f363a872a12ca8cdb0a58b4c7163a6e5f3358e43"
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "kode": "facebook",
+      "nama": "Facebook",
+      "kelompok": "sosial",
+      "grup_ip": "meta",
+      "bagian_dari": null,
+      "pakai": {
+        "jalur": false,
+        "blokir": true,
+        "analitik": true
+      },
+      "catatan": "Blokir pakai domain: IP Meta dipakai bersama. fbcdn.net juga mengirim media Instagram dan WhatsApp.",
+      "jumlah_domain": 6,
+      "jumlah_ipv4": 34,
+      "jumlah_ipv6": 2,
+      "berkas": {
+        "domain": {
+          "nama": "facebook_domain.csv",
+          "sha256": "d6ece492e655437fddf4b189c8c45f3207e87b746a1600b2243ec39784ed091f"
+        },
+        "domain_versa": {
+          "nama": "facebook_domain_versa.csv",
+          "sha256": "05c8ebf7fbe39dafe93c3213053eeb3350378067917f6aca8e0850eed690e703"
+        },
+        "ip": {
+          "nama": "facebook_ip.csv",
+          "sha256": "5d429e254c6cd2f723c28d3b070d507f235571ffac71cd4731465d4ee35f9e4e"
+        },
+        "ip_versa": {
+          "nama": "facebook_ip_versa.csv",
+          "sha256": "8e97cad6f52969761a9ddb79e9eaf463f3882d8662c9ffb4257210e570cc0d00"
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "kode": "messenger",
+      "nama": "Messenger",
+      "kelompok": "pesan",
+      "grup_ip": "meta",
+      "bagian_dari": null,
+      "pakai": {
+        "jalur": false,
+        "blokir": true,
+        "analitik": true
+      },
+      "catatan": "Blokir pakai domain: IP Meta dipakai bersama. Messenger juga memakai facebook.com dan fbcdn.net (lihat facebook), jadi blokir penuh perlu keduanya.",
+      "jumlah_domain": 2,
+      "jumlah_ipv4": 34,
+      "jumlah_ipv6": 2,
+      "berkas": {
+        "domain": {
+          "nama": "messenger_domain.csv",
+          "sha256": "302b21a699bea34d5095c114439f5ed547bc712a5520e56b478b253cfab1e51b"
+        },
+        "domain_versa": {
+          "nama": "messenger_domain_versa.csv",
+          "sha256": "0cd695b3e4a326983bcc69e492cc5122681858e71965ea8268fc167b2b7d3ce9"
+        },
+        "ip": {
+          "nama": "messenger_ip.csv",
+          "sha256": "5d429e254c6cd2f723c28d3b070d507f235571ffac71cd4731465d4ee35f9e4e"
+        },
+        "ip_versa": {
+          "nama": "messenger_ip_versa.csv",
+          "sha256": "74783cef7b00800b45e8617e68bbba932792495c386dd91a77afe6176b6d4e2b"
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "kode": "tiktok",
+      "nama": "TikTok",
+      "kelompok": "video",
+      "grup_ip": null,
+      "bagian_dari": null,
+      "pakai": {
+        "jalur": false,
+        "blokir": true,
+        "analitik": true
+      },
+      "catatan": "Sebagian besar video dikirim lewat CDN pihak ketiga, jadi IP saja tidak cukup untuk blokir.",
+      "jumlah_domain": 6,
+      "jumlah_ipv4": 12,
+      "jumlah_ipv6": 4,
+      "berkas": {
+        "domain": {
+          "nama": "tiktok_domain.csv",
+          "sha256": "01cf9bf71381d2712c6dd292ccd319572084ec2c78b396416257c084938a53ce"
+        },
+        "domain_versa": {
+          "nama": "tiktok_domain_versa.csv",
+          "sha256": "35b1157f50d267377d3788c2c15c9fbbdd96eabc119ff0316e5fa8b9baf2dd15"
+        },
+        "ip": {
+          "nama": "tiktok_ip.csv",
+          "sha256": "1b096c2925754159cc8b8818e4be201331c5636ed1d457569e0c83d308dd4564"
+        },
+        "ip_versa": {
+          "nama": "tiktok_ip_versa.csv",
+          "sha256": "0133fac35f161669dd48f8c4c68565dafcbbd240f913b22123a5c6a40e23672d"
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "kode": "youtube",
+      "nama": "YouTube",
+      "kelompok": "video",
+      "grup_ip": null,
+      "bagian_dari": null,
+      "pakai": {
+        "jalur": false,
+        "blokir": true,
+        "analitik": true
+      },
+      "catatan": "Tanpa IP: IP Google dipakai bersama semua layanannya. googlevideo.com dan ytimg.com juga dipakai Google Meet.",
+      "jumlah_domain": 8,
+      "jumlah_ipv4": 0,
+      "jumlah_ipv6": 0,
+      "berkas": {
+        "domain": {
+          "nama": "youtube_domain.csv",
+          "sha256": "8b2d96a0766d4a711814a960b8a61d8ee177f71887a49e5a41bf5d0d288ca252"
+        },
+        "domain_versa": {
+          "nama": "youtube_domain_versa.csv",
+          "sha256": "172be775211c91809196d33223e78e0444813d43d30db6cbffd1efc6ff7cab5c"
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "kode": "netflix",
+      "nama": "Netflix",
+      "kelompok": "video",
+      "grup_ip": null,
+      "bagian_dari": null,
+      "pakai": {
+        "jalur": false,
+        "blokir": true,
+        "analitik": true
+      },
+      "catatan": "Server cache Netflix di jaringan ISP memakai IP ISP, jadi tidak ada di daftar IP.",
+      "jumlah_domain": 7,
+      "jumlah_ipv4": 16,
+      "jumlah_ipv6": 7,
+      "berkas": {
+        "domain": {
+          "nama": "netflix_domain.csv",
+          "sha256": "6fc2133fd05727a0c537e682ea7d508fa05cc0046cbe24d067a447c92a8fddad"
+        },
+        "domain_versa": {
+          "nama": "netflix_domain_versa.csv",
+          "sha256": "a2879ee554a47110b4b33f638b85b078647be5e7b817974ef53756eaa6d83e13"
+        },
+        "ip": {
+          "nama": "netflix_ip.csv",
+          "sha256": "3a4e0ae86b94f581ab87d6da5f381a09c2f8779270682f60b8783e09ad7f2541"
+        },
+        "ip_versa": {
+          "nama": "netflix_ip_versa.csv",
+          "sha256": "b9e6dd11df37d2fdd202586a248d4513b82ad89bc7d434973230ab37ce3c030e"
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "kode": "shopee",
+      "nama": "Shopee",
+      "kelompok": "belanja",
+      "grup_ip": null,
+      "bagian_dari": null,
+      "pakai": {
+        "jalur": false,
+        "blokir": true,
+        "analitik": true
+      },
+      "catatan": "Hanya situs Indonesia dan domain bersama Shopee; situs Shopee negara lain tidak dimasukkan.",
+      "jumlah_domain": 7,
+      "jumlah_ipv4": 20,
+      "jumlah_ipv6": 4,
+      "berkas": {
+        "domain": {
+          "nama": "shopee_domain.csv",
+          "sha256": "e4aad9ef68a6da3e19e03c4b43347c9e074400736a0529305b7254247ce36fdc"
+        },
+        "domain_versa": {
+          "nama": "shopee_domain_versa.csv",
+          "sha256": "3c55628d4add5a934fcb844b51665309a464590a37a502942b62636194389e34"
+        },
+        "ip": {
+          "nama": "shopee_ip.csv",
+          "sha256": "8abab0578afebf4b97d4a43709eb677cf2383bfc0ec15b7e35deab1dfcfc847d"
+        },
+        "ip_versa": {
+          "nama": "shopee_ip_versa.csv",
+          "sha256": "2edb3cf98f0538a191c9f9858c25809ac24097d720346d60c7bfe04aa408ccff"
+        }
+      },
+      "status": "ok"
+    },
+    {
+      "kode": "tokopedia",
+      "nama": "Tokopedia",
+      "kelompok": "belanja",
+      "grup_ip": null,
+      "bagian_dari": null,
+      "pakai": {
+        "jalur": false,
+        "blokir": true,
+        "analitik": true
+      },
+      "catatan": "Tanpa IP: tidak ada ASN khusus Tokopedia yang diketahui.",
+      "jumlah_domain": 3,
+      "jumlah_ipv4": 0,
+      "jumlah_ipv6": 0,
+      "berkas": {
+        "domain": {
+          "nama": "tokopedia_domain.csv",
+          "sha256": "0c042dd03ad9201f8585f8f4b8680cc91718651f87df43b76ce9b4cfda66e2fb"
+        },
+        "domain_versa": {
+          "nama": "tokopedia_domain_versa.csv",
+          "sha256": "0c08297c933f1cc3e0a684963cc3af45cd9b8a292cc08fd105ea70e26ee397cb"
+        }
+      },
+      "status": "ok"
+    }
+  ]
+}

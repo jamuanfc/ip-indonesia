@@ -1,0 +1,10 @@
+string,ciscospark.com,trustworthy
+patterns,([^/]*\\.)?ciscospark\\.com(/.*)?$,trustworthy
+string,wbx2.com,trustworthy
+patterns,([^/]*\\.)?wbx2\\.com(/.*)?$,trustworthy
+string,webex.com,trustworthy
+patterns,([^/]*\\.)?webex\\.com(/.*)?$,trustworthy
+string,webexapis.com,trustworthy
+patterns,([^/]*\\.)?webexapis\\.com(/.*)?$,trustworthy
+string,webexcontent.com,trustworthy
+patterns,([^/]*\\.)?webexcontent\\.com(/.*)?$,trustworthy

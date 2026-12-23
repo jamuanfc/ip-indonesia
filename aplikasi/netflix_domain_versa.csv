@@ -1,0 +1,14 @@
+string,fast.com,trustworthy
+patterns,([^/]*\\.)?fast\\.com(/.*)?$,trustworthy
+string,netflix.com,trustworthy
+patterns,([^/]*\\.)?netflix\\.com(/.*)?$,trustworthy
+string,netflix.net,trustworthy
+patterns,([^/]*\\.)?netflix\\.net(/.*)?$,trustworthy
+string,nflxext.com,trustworthy
+patterns,([^/]*\\.)?nflxext\\.com(/.*)?$,trustworthy
+string,nflximg.net,trustworthy
+patterns,([^/]*\\.)?nflximg\\.net(/.*)?$,trustworthy
+string,nflxso.net,trustworthy
+patterns,([^/]*\\.)?nflxso\\.net(/.*)?$,trustworthy
+string,nflxvideo.net,trustworthy
+patterns,([^/]*\\.)?nflxvideo\\.net(/.*)?$,trustworthy

@@ -1,0 +1,6 @@
+string,wa.me,trustworthy
+patterns,([^/]*\\.)?wa\\.me(/.*)?$,trustworthy
+string,whatsapp.com,trustworthy
+patterns,([^/]*\\.)?whatsapp\\.com(/.*)?$,trustworthy
+string,whatsapp.net,trustworthy
+patterns,([^/]*\\.)?whatsapp\\.net(/.*)?$,trustworthy

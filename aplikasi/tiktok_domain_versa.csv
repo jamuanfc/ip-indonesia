@@ -1,0 +1,12 @@
+string,tiktok.com,trustworthy
+patterns,([^/]*\\.)?tiktok\\.com(/.*)?$,trustworthy
+string,tiktokcdn-us.com,trustworthy
+patterns,([^/]*\\.)?tiktokcdn-us\\.com(/.*)?$,trustworthy
+string,tiktokcdn.com,trustworthy
+patterns,([^/]*\\.)?tiktokcdn\\.com(/.*)?$,trustworthy
+string,tiktokv.com,trustworthy
+patterns,([^/]*\\.)?tiktokv\\.com(/.*)?$,trustworthy
+string,tiktokw.us,trustworthy
+patterns,([^/]*\\.)?tiktokw\\.us(/.*)?$,trustworthy
+string,ttwstatic.com,trustworthy
+patterns,([^/]*\\.)?ttwstatic\\.com(/.*)?$,trustworthy
