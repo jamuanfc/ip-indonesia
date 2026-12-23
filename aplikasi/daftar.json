@@ -43,17 +43,17 @@
     "nama": "WhatsApp",
     "kelompok": "pesan",
     "domain": ["wa.me", "whatsapp.com", "whatsapp.net"],
-    "asn": [32934],
+    "asn": [32934, 11917],
     "grup_ip": "meta",
     "pakai": {"jalur": true, "blokir": true, "analitik": true},
     "v2fly": "whatsapp",
-    "catatan": "Blokir dan jalur khusus WhatsApp pakai domain: IP Meta dipakai bersama Instagram dan Facebook."
+    "catatan": "Blokir dan jalur khusus WhatsApp pakai domain: IP Meta (AS32934) dipakai bersama Instagram, Facebook, dan Messenger. Hanya IP dari AS11917 yang khusus WhatsApp."
   },
   {
     "kode": "instagram",
     "nama": "Instagram",
     "kelompok": "sosial",
-    "domain": ["cdninstagram.com", "instagram.com"],
+    "domain": ["cdninstagram.com", "ig.me", "instagram.com"],
     "asn": [32934],
     "grup_ip": "meta",
     "pakai": {"jalur": false, "blokir": true, "analitik": true},
@@ -72,10 +72,21 @@
     "catatan": "Blokir pakai domain: IP Meta dipakai bersama. fbcdn.net juga mengirim media Instagram dan WhatsApp."
   },
   {
+    "kode": "messenger",
+    "nama": "Messenger",
+    "kelompok": "pesan",
+    "domain": ["m.me", "messenger.com"],
+    "asn": [32934],
+    "grup_ip": "meta",
+    "pakai": {"jalur": false, "blokir": true, "analitik": true},
+    "v2fly": "messenger",
+    "catatan": "Blokir pakai domain: IP Meta dipakai bersama. Messenger juga memakai facebook.com dan fbcdn.net (lihat facebook), jadi blokir penuh perlu keduanya."
+  },
+  {
     "kode": "tiktok",
     "nama": "TikTok",
     "kelompok": "video",
-    "domain": ["tiktok.com", "tiktokcdn-us.com", "tiktokcdn.com", "tiktokv.com", "tiktokw.us"],
+    "domain": ["tiktok.com", "tiktokcdn-us.com", "tiktokcdn.com", "tiktokv.com", "tiktokw.us", "ttwstatic.com"],
     "asn": [138699],
     "pakai": {"jalur": false, "blokir": true, "analitik": true},
     "v2fly": "tiktok",
@@ -104,7 +115,7 @@
     "kode": "shopee",
     "nama": "Shopee",
     "kelompok": "belanja",
-    "domain": ["shope.ee", "shopee.co.id", "shopee.com", "shopee.io", "shopeemobile.com", "susercontent.com"],
+    "domain": ["shope.ee", "shopee.co.id", "shopee.com", "shopee.io", "shopeemobile.com", "shp.ee", "susercontent.com"],
     "asn": [138341, 135462],
     "pakai": {"jalur": false, "blokir": true, "analitik": true},
     "v2fly": "shopee",
@@ -114,7 +125,7 @@
     "kode": "tokopedia",
     "nama": "Tokopedia",
     "kelompok": "belanja",
-    "domain": ["tokopedia.com", "tokopedia.net"],
+    "domain": ["tokopedia.com", "tokopedia.link", "tokopedia.net"],
     "pakai": {"jalur": false, "blokir": true, "analitik": true},
     "catatan": "Tanpa IP: tidak ada ASN khusus Tokopedia yang diketahui."
   }

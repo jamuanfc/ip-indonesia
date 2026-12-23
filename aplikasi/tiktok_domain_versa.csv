@@ -8,3 +8,5 @@ string,tiktokv.com,trustworthy
 patterns,([^/]*\\.)?tiktokv\\.com(/.*)?$,trustworthy
 string,tiktokw.us,trustworthy
 patterns,([^/]*\\.)?tiktokw\\.us(/.*)?$,trustworthy
+string,ttwstatic.com,trustworthy
+patterns,([^/]*\\.)?ttwstatic\\.com(/.*)?$,trustworthy

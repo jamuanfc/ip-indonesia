@@ -181,7 +181,7 @@ URL indeks: `https://raw.githubusercontent.com/jamuanfc/ip-indonesia/master/apli
 | `asn` | | nomor ASN; IP dari `AS<nomor>_*.csv` |
 | `ip_dari` | | berkas prefix yang sudah ada, mis. `layanan/Zoom_ip.csv` |
 | `m365_id` | | id endpoint dari `endpoints.office.com` |
-| `grup_ip` | | aplikasi dengan `grup_ip` sama memakai IP yang sama: IP-nya **tidak bisa** membedakan aplikasinya |
+| `grup_ip` | | aplikasi dengan `grup_ip` sama berbagi IP: IP-nya **tidak bisa** membedakan aplikasinya |
 | `bagian_dari` | | kode aplikasi induk yang IP-nya mencakup IP aplikasi ini (mis. `teams` di dalam `microsoft365`): taruh aturan aplikasi ini **di atas** aturan induknya |
 | `v2fly` | | nama berkas pembanding di v2fly/domain-list-community |
 | `catatan` | | keterangan untuk pemakai |
@@ -195,8 +195,8 @@ Kolom `katalog.json`: `versi_format` (sekarang `1`), lalu per aplikasi `kode`, `
 
 - **Server cache di ISP dan CDN tidak ada di daftar IP.** Netflix, YouTube, TikTok, dan Meta menaruh server di
   jaringan ISP atau memakai CDN pihak ketiga, dengan IP milik ISP/CDN itu. Daftar IP saja tidak mencakup semua trafik.
-- **Blokir WhatsApp pakai domain, bukan IP.** IP Meta dipakai bersama WhatsApp, Instagram, dan Facebook
-  (`grup_ip` `meta`): memblokir IP-nya memutus ketiganya.
+- **Blokir WhatsApp pakai domain, bukan IP.** IP Meta dipakai bersama WhatsApp, Instagram, Facebook, dan
+  Messenger (`grup_ip` `meta`): memblokir IP-nya memutus semuanya.
 - YouTube dan Tokopedia hanya punya domain. IP Google dipakai bersama semua layanan Google.
 - Domain inti bukan allowlist lengkap: domain pihak ketiga yang dibutuhkan aplikasi (sertifikat, CDN, login) tidak
   dimasukkan. Untuk allowlist Microsoft 365, Zoom, dan Webex pakai `layanan/<Nama>_url.csv`.

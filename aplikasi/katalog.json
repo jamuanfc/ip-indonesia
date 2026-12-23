@@ -152,10 +152,10 @@
         "blokir": true,
         "analitik": true
       },
-      "catatan": "Blokir dan jalur khusus WhatsApp pakai domain: IP Meta dipakai bersama Instagram dan Facebook.",
+      "catatan": "Blokir dan jalur khusus WhatsApp pakai domain: IP Meta (AS32934) dipakai bersama Instagram, Facebook, dan Messenger. Hanya IP dari AS11917 yang khusus WhatsApp.",
       "jumlah_domain": 3,
-      "jumlah_ipv4": 34,
-      "jumlah_ipv6": 2,
+      "jumlah_ipv4": 37,
+      "jumlah_ipv6": 5,
       "berkas": {
         "domain": {
           "nama": "whatsapp_domain.csv",
@@ -167,11 +167,11 @@
         },
         "ip": {
           "nama": "whatsapp_ip.csv",
-          "sha256": "5d429e254c6cd2f723c28d3b070d507f235571ffac71cd4731465d4ee35f9e4e"
+          "sha256": "b35b9e4089216d6fed133ac2b77801194cb3fabadfb50db9e23d882dbfed2af6"
         },
         "ip_versa": {
           "nama": "whatsapp_ip_versa.csv",
-          "sha256": "e952e12e729a1b6aef0ea03444815c6bf41b541ae2059a5c7a160cb8d9c8c8e1"
+          "sha256": "83de87af6cf14091151297c14012e05cadefe0834886e3a3b9af083b02f5ed0b"
         }
       },
       "status": "ok"
@@ -188,17 +188,17 @@
         "analitik": true
       },
       "catatan": "Blokir pakai domain: IP Meta dipakai bersama. Sebagian media Instagram dikirim dari fbcdn.net (lihat facebook).",
-      "jumlah_domain": 2,
+      "jumlah_domain": 3,
       "jumlah_ipv4": 34,
       "jumlah_ipv6": 2,
       "berkas": {
         "domain": {
           "nama": "instagram_domain.csv",
-          "sha256": "611ccd3c705dd98db7778b661286bc348cc48b895dfc1ebe4dea79315b7787f4"
+          "sha256": "79ea1ed090d4e50c3f346e67288b31e0a3824aa09b076a5a95586d4baf1e643c"
         },
         "domain_versa": {
           "nama": "instagram_domain_versa.csv",
-          "sha256": "d5f591fd5a3524392175f5ab2dfd4c6847a1b19829982275391372b11ab84306"
+          "sha256": "af60c2f812d568c48f7c39329662779acb89d2fe63f046479214dae085f8f6f4"
         },
         "ip": {
           "nama": "instagram_ip.csv",
@@ -247,6 +247,41 @@
       "status": "ok"
     },
     {
+      "kode": "messenger",
+      "nama": "Messenger",
+      "kelompok": "pesan",
+      "grup_ip": "meta",
+      "bagian_dari": null,
+      "pakai": {
+        "jalur": false,
+        "blokir": true,
+        "analitik": true
+      },
+      "catatan": "Blokir pakai domain: IP Meta dipakai bersama. Messenger juga memakai facebook.com dan fbcdn.net (lihat facebook), jadi blokir penuh perlu keduanya.",
+      "jumlah_domain": 2,
+      "jumlah_ipv4": 34,
+      "jumlah_ipv6": 2,
+      "berkas": {
+        "domain": {
+          "nama": "messenger_domain.csv",
+          "sha256": "302b21a699bea34d5095c114439f5ed547bc712a5520e56b478b253cfab1e51b"
+        },
+        "domain_versa": {
+          "nama": "messenger_domain_versa.csv",
+          "sha256": "0cd695b3e4a326983bcc69e492cc5122681858e71965ea8268fc167b2b7d3ce9"
+        },
+        "ip": {
+          "nama": "messenger_ip.csv",
+          "sha256": "5d429e254c6cd2f723c28d3b070d507f235571ffac71cd4731465d4ee35f9e4e"
+        },
+        "ip_versa": {
+          "nama": "messenger_ip_versa.csv",
+          "sha256": "74783cef7b00800b45e8617e68bbba932792495c386dd91a77afe6176b6d4e2b"
+        }
+      },
+      "status": "ok"
+    },
+    {
       "kode": "tiktok",
       "nama": "TikTok",
       "kelompok": "video",
@@ -258,17 +293,17 @@
         "analitik": true
       },
       "catatan": "Sebagian besar video dikirim lewat CDN pihak ketiga, jadi IP saja tidak cukup untuk blokir.",
-      "jumlah_domain": 5,
+      "jumlah_domain": 6,
       "jumlah_ipv4": 12,
       "jumlah_ipv6": 4,
       "berkas": {
         "domain": {
           "nama": "tiktok_domain.csv",
-          "sha256": "c3667c223a56e54fab1f2ec1cef6a439dee66aae968a1bd3450ec7aedc0858af"
+          "sha256": "01cf9bf71381d2712c6dd292ccd319572084ec2c78b396416257c084938a53ce"
         },
         "domain_versa": {
           "nama": "tiktok_domain_versa.csv",
-          "sha256": "5e20978b553111f6e0a0636bc619dca844bd817ba40efbe216f779be0596541d"
+          "sha256": "35b1157f50d267377d3788c2c15c9fbbdd96eabc119ff0316e5fa8b9baf2dd15"
         },
         "ip": {
           "nama": "tiktok_ip.csv",
@@ -355,17 +390,17 @@
         "analitik": true
       },
       "catatan": "Hanya situs Indonesia dan domain bersama Shopee; situs Shopee negara lain tidak dimasukkan.",
-      "jumlah_domain": 6,
+      "jumlah_domain": 7,
       "jumlah_ipv4": 20,
       "jumlah_ipv6": 4,
       "berkas": {
         "domain": {
           "nama": "shopee_domain.csv",
-          "sha256": "b27be318518cd9ce1bd6d105bbcc26f50c418ed127e9fbabc4639f413a481bf7"
+          "sha256": "e4aad9ef68a6da3e19e03c4b43347c9e074400736a0529305b7254247ce36fdc"
         },
         "domain_versa": {
           "nama": "shopee_domain_versa.csv",
-          "sha256": "4dcb35f6f1afae86909866cdee19ba20f565da467f3af76bb084fec03b495a29"
+          "sha256": "3c55628d4add5a934fcb844b51665309a464590a37a502942b62636194389e34"
         },
         "ip": {
           "nama": "shopee_ip.csv",
@@ -390,17 +425,17 @@
         "analitik": true
       },
       "catatan": "Tanpa IP: tidak ada ASN khusus Tokopedia yang diketahui.",
-      "jumlah_domain": 2,
+      "jumlah_domain": 3,
       "jumlah_ipv4": 0,
       "jumlah_ipv6": 0,
       "berkas": {
         "domain": {
           "nama": "tokopedia_domain.csv",
-          "sha256": "6b2e9f7b75231a3b280ae93ae798f8da544ad7a6b953aad982613e22b6ae597a"
+          "sha256": "0c042dd03ad9201f8585f8f4b8680cc91718651f87df43b76ce9b4cfda66e2fb"
         },
         "domain_versa": {
           "nama": "tokopedia_domain_versa.csv",
-          "sha256": "98abe3f93cc159135bf96fb580a358114288bca2e1bb57a2f9386578d5b8b26a"
+          "sha256": "0c08297c933f1cc3e0a684963cc3af45cd9b8a292cc08fd105ea70e26ee397cb"
         }
       },
       "status": "ok"

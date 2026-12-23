@@ -1,0 +1,4 @@
+string,m.me,trustworthy
+patterns,([^/]*\\.)?m\\.me(/.*)?$,trustworthy
+string,messenger.com,trustworthy
+patterns,([^/]*\\.)?messenger\\.com(/.*)?$,trustworthy

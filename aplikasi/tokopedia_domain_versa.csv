@@ -1,4 +1,6 @@
 string,tokopedia.com,trustworthy
 patterns,([^/]*\\.)?tokopedia\\.com(/.*)?$,trustworthy
+string,tokopedia.link,trustworthy
+patterns,([^/]*\\.)?tokopedia\\.link(/.*)?$,trustworthy
 string,tokopedia.net,trustworthy
 patterns,([^/]*\\.)?tokopedia\\.net(/.*)?$,trustworthy

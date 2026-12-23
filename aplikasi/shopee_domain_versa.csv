@@ -8,5 +8,7 @@ string,shopee.io,trustworthy
 patterns,([^/]*\\.)?shopee\\.io(/.*)?$,trustworthy
 string,shopeemobile.com,trustworthy
 patterns,([^/]*\\.)?shopeemobile\\.com(/.*)?$,trustworthy
+string,shp.ee,trustworthy
+patterns,([^/]*\\.)?shp\\.ee(/.*)?$,trustworthy
 string,susercontent.com,trustworthy
 patterns,([^/]*\\.)?susercontent\\.com(/.*)?$,trustworthy

@@ -11,7 +11,8 @@ AS203686 # Ilham Maulana
 AS4800  # Lintasarta
 AS8075  # Microsoft
 # Dipakai katalog aplikasi (aplikasi/daftar.json); menghapus baris = IP aplikasinya tidak lagi diperbarui:
-AS32934  # Meta (WhatsApp, Instagram, Facebook)
+AS32934  # Meta (WhatsApp, Instagram, Facebook, Messenger)
+AS11917  # WhatsApp
 AS138699 # TikTok
 AS2906   # Netflix
 AS40027  # Netflix
