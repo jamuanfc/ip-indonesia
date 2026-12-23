@@ -1,0 +1,12 @@
+string,facebook.com,trustworthy
+patterns,([^/]*\\.)?facebook\\.com(/.*)?$,trustworthy
+string,facebook.net,trustworthy
+patterns,([^/]*\\.)?facebook\\.net(/.*)?$,trustworthy
+string,fb.com,trustworthy
+patterns,([^/]*\\.)?fb\\.com(/.*)?$,trustworthy
+string,fb.me,trustworthy
+patterns,([^/]*\\.)?fb\\.me(/.*)?$,trustworthy
+string,fbcdn.net,trustworthy
+patterns,([^/]*\\.)?fbcdn\\.net(/.*)?$,trustworthy
+string,fbsbx.com,trustworthy
+patterns,([^/]*\\.)?fbsbx\\.com(/.*)?$,trustworthy

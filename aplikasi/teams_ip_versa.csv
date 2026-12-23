@@ -1,0 +1,9 @@
+teams_ip1,ipv4-prefix,52.112.0.0/14
+teams_ip2,ipv4-prefix,52.122.0.0/15
+teams_ip3,ipv6-prefix,2603:1027::/48
+teams_ip4,ipv6-prefix,2603:1037::/48
+teams_ip5,ipv6-prefix,2603:1047::/48
+teams_ip6,ipv6-prefix,2603:1057::/48
+teams_ip7,ipv6-prefix,2603:1063::/38
+teams_ip8,ipv6-prefix,2620:1ec:6::/48
+teams_ip9,ipv6-prefix,2620:1ec:40::/42

@@ -1,0 +1,16 @@
+tiktok_ip1,ipv4-prefix,71.18.247.0/24
+tiktok_ip2,ipv4-prefix,71.18.248.0/22
+tiktok_ip3,ipv4-prefix,71.18.252.0/23
+tiktok_ip4,ipv4-prefix,71.18.255.0/24
+tiktok_ip5,ipv4-prefix,101.45.192.0/22
+tiktok_ip6,ipv4-prefix,101.45.198.0/24
+tiktok_ip7,ipv4-prefix,101.45.200.0/23
+tiktok_ip8,ipv4-prefix,101.45.204.0/22
+tiktok_ip9,ipv4-prefix,101.45.210.0/24
+tiktok_ip10,ipv4-prefix,101.45.248.0/22
+tiktok_ip11,ipv4-prefix,103.136.220.0/23
+tiktok_ip12,ipv4-prefix,103.136.223.0/24
+tiktok_ip13,ipv6-prefix,2404:9dc0:c002::/48
+tiktok_ip14,ipv6-prefix,2404:9dc0:cd01::/48
+tiktok_ip15,ipv6-prefix,2404:9dc0:cd03::/48
+tiktok_ip16,ipv6-prefix,2404:9dc0:cd04::/46

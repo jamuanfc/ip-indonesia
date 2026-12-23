@@ -1,0 +1,6 @@
+string,lync.com,trustworthy
+patterns,([^/]*\\.)?lync\\.com(/.*)?$,trustworthy
+string,teams.cloud.microsoft,trustworthy
+patterns,([^/]*\\.)?teams\\.cloud\\.microsoft(/.*)?$,trustworthy
+string,teams.microsoft.com,trustworthy
+patterns,([^/]*\\.)?teams\\.microsoft\\.com(/.*)?$,trustworthy

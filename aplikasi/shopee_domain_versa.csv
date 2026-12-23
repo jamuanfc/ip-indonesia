@@ -1,0 +1,12 @@
+string,shope.ee,trustworthy
+patterns,([^/]*\\.)?shope\\.ee(/.*)?$,trustworthy
+string,shopee.co.id,trustworthy
+patterns,([^/]*\\.)?shopee\\.co\\.id(/.*)?$,trustworthy
+string,shopee.com,trustworthy
+patterns,([^/]*\\.)?shopee\\.com(/.*)?$,trustworthy
+string,shopee.io,trustworthy
+patterns,([^/]*\\.)?shopee\\.io(/.*)?$,trustworthy
+string,shopeemobile.com,trustworthy
+patterns,([^/]*\\.)?shopeemobile\\.com(/.*)?$,trustworthy
+string,susercontent.com,trustworthy
+patterns,([^/]*\\.)?susercontent\\.com(/.*)?$,trustworthy
