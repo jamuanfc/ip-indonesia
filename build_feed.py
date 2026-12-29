@@ -27,6 +27,7 @@ from pathlib import Path
 ASNAMES_URL = "https://ftp.ripe.net/ripe/asnames/asn.txt"
 RIS_URL = "https://www.ris.ripe.net/dumps/riswhoisdump.IPv{v}.gz"
 USER_AGENT = "ip-indonesia-feed (+https://github.com/jamuanfc/ip-indonesia)"
+GITHUB_API = "https://api.github.com/"
 
 COUNTRY = "ID"
 MIN_PEERS = 2            # rute yang hanya dilihat 1 peer RIS = derau/bocoran (1.653 rute ASN ID, 2 Okt 2026);
@@ -52,14 +53,23 @@ class FeedError(Exception):
     pass
 
 
+def request(url):
+    """Request untuk url. GITHUB_TOKEN (bila ada) hanya dikirim ke API GitHub: tanpa token, jatahnya 60
+    permintaan/jam per IP, dan IP runner Actions dipakai bersama sehingga sering sudah habis (HTTP 403)."""
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and url.startswith(GITHUB_API):
+        req.add_unredirected_header("Authorization", f"Bearer {token}")   # tidak ikut bila dialihkan
+    return req
+
+
 def fetch(url, cache_dir=None):
     """Isi URL sebagai bytes; bila --sumber diberikan, baca file lokal dengan nama yang sama."""
     if cache_dir:
         return (Path(cache_dir) / url.rsplit("/", 1)[1]).read_bytes()
     for attempt in range(3):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(request(url), timeout=180) as r:
                 return r.read()
         except OSError as e:
             if attempt == 2:

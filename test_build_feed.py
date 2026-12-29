@@ -2,6 +2,7 @@
 """Uji pengaman build_feed.py dengan data sintetis (tanpa jaringan): python3 test_build_feed.py"""
 import gzip, sys, tempfile, unittest
 from pathlib import Path
+from unittest import mock
 
 import build_feed as bf
 
@@ -107,6 +108,18 @@ class Pengaman(unittest.TestCase):
             with self.assertRaisesRegex(bf.FeedError, why):
                 self.build()
             self.assertFalse((self.out / "all_indonesia_ips.csv").exists())
+
+    def test_token_github_hanya_ke_api_github(self):
+        with mock.patch.dict("os.environ", {"GITHUB_TOKEN": "rahasia"}):
+            req = bf.request("https://api.github.com/meta")
+            self.assertEqual(req.get_header("Authorization"), "Bearer rahasia")
+            self.assertNotIn("Authorization", req.headers)              # tidak ikut saat dialihkan
+            for url in (bf.ASNAMES_URL, "http://api.github.com/meta", "https://api.github.com.contoh.id/meta",
+                        "https://raw.githubusercontent.com/a/b/master/c"):
+                self.assertFalse(bf.request(url).has_header("Authorization"), url)
+        with mock.patch.dict("os.environ"):
+            bf.os.environ.pop("GITHUB_TOKEN", None)
+            self.assertFalse(bf.request("https://api.github.com/meta").has_header("Authorization"))
 
 
 if __name__ == "__main__":
